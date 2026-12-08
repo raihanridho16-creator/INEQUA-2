@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>INEQUA — Inequality Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">∑</span>
+        <span>INEQUA<small>INEQUALITY CALCULATOR</small></span>
+      </a>
+      <div class="nav-label">MENU UTAMA</div>
+      <nav class="nav-list">
+        <a class="nav-item active" href="#dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-item" href="#calculator"><span>＋</span> Kalkulator</a>
+        <a class="nav-item" href="#history"><span>◷</span> Riwayat</a>
+        <a class="nav-item" href="#guide"><span>▤</span> Panduan</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>Butuh bantuan?</strong>
+          <p>Pelajari cara menggunakan kalkulator INEQUA.</p>
+          <a href="#guide">Lihat panduan →</a>
+        </div>
+        <div class="version">INEQUA WEB · VERSION 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Dashboard</b></div>
+        <div class="topbar-right"><span class="status-dot"></span> Calculator ready</div>
+      </header>
+
+      <section class="welcome" id="dashboard">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> MATHEMATICS WORKSPACE</div>
+          <h1>Selesaikan pertidaksamaan<br><span>dengan lebih mudah.</span></h1>
+          <p>Hitung, pahami langkah penyelesaian, dan visualisasikan hasil dalam satu tempat.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="math-chip chip-one">|x + 2| ≥ 4</div>
+          <div class="math-chip chip-two">ax + b &lt; c</div>
+          <div class="math-orbit">∑</div>
+          <div class="math-chip chip-three">x ∈ ℝ</div>
+        </div>
+      </section>
+
+      <section class="quick-stats">
+        <article class="stat-card"><div class="stat-icon purple">∑</div><div><span>JENIS KALKULATOR</span><strong>2 <small>jenis</small></strong></div></article>
+        <article class="stat-card"><div class="stat-icon blue">⌁</div><div><span>BENTUK HASIL</span><strong>3 <small>visualisasi</small></strong></div></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><div><span>MESIN PERHITUNGAN</span><strong>Aktif <small>Python API</small></strong></div></article>
+      </section>
+
+      <section class="workspace-grid" id="calculator">
+        <article class="panel input-panel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">CALCULATOR</div><h2>Input pertidaksamaan</h2><p>Masukkan nilai untuk memulai perhitungan.</p></div>
+            <span class="step-badge">01</span>
+          </div>
+          <div class="field-label">JENIS PERTIDAKSAMAAN</div>
+          <div class="type-switch" role="group" aria-label="Jenis pertidaksamaan">
+            <button class="type-option selected" data-type="linear">Linear</button>
+            <button class="type-option" data-type="absolute">Nilai Mutlak</button>
+          </div>
+          <div class="equation-preview" id="equationPreview">ax + b <span>≥</span> c</div>
+          <div class="form-grid">
+            <label class="form-field"><span>Koefisien a</span><input id="inputA" type="number" step="any" value="3"></label>
+            <label class="form-field"><span>Koefisien b</span><input id="inputB" type="number" step="any" value="-2"></label>
+            <label class="form-field"><span>Operator</span><select id="operator"><option value="<">&lt;</option><option value="<=">≤</option><option value=">">&gt;</option><option value=">=" selected>≥</option></select></label>
+            <label class="form-field"><span>Konstanta c</span><input id="inputC" type="number" step="any" value="4"></label>
+          </div>
+          <div class="operator-note">Pilih operator sesuai soal: &lt;, ≤, &gt;, atau ≥.</div>
+          <div class="field-label example-label">COBA CONTOH SOAL</div>
+          <div class="examples">
+            <button class="example-chip" data-example="linear" data-a="3" data-b="-2" data-op=">=" data-c="4">3x − 2 ≥ 4</button>
+            <button class="example-chip" data-example="absolute" data-a="1" data-b="-2" data-op="<" data-c="3">|x − 2| &lt; 3</button>
+            <button class="example-chip" data-example="absolute" data-a="2" data-b="1" data-op=">=" data-c="5">|2x + 1| ≥ 5</button>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" id="calculateBtn"><span>✦</span> Hitung sekarang</button>
+            <button class="btn-secondary" id="resetBtn">Reset</button>
+          </div>
+          <div class="error-message" id="errorMessage" role="alert"></div>
+        </article>
+
+        <article class="panel result-panel" id="results">
+          <div class="panel-heading result-heading">
+            <div><div class="section-kicker">CALCULATION RESULT</div><h2>Hasil perhitungan</h2><p>Output akan muncul setelah kamu menghitung.</p></div>
+            <span class="result-status" id="resultStatus">MENUNGGU INPUT</span>
+          </div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration"><span>∑</span><i>✓</i></div>
+            <h3>Belum ada hasil</h3>
+            <p>Masukkan pertidaksamaan di sebelah kiri, lalu tekan tombol <b>Hitung sekarang</b>.</p>
+          </div>
+          <div class="result-content hidden" id="resultContent">
+            <div class="solution-box">
+              <div><span class="solution-label">HIMPUNAN PENYELESAIAN (HP)</span><div class="solution-expression" id="resultExpression"></div></div>
+              <div class="solution-value" id="resultHP">—</div>
+            </div>
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="steps">Langkah</button>
+              <button class="tab" data-tab="graph">Grafik</button>
+              <button class="tab" data-tab="numberline">Garis Bilangan</button>
+            </div>
+            <div class="tab-content" id="tabSteps"><div class="steps-list" id="stepsList"></div></div>
+            <div class="tab-content hidden" id="tabGraph">
+              <div class="chart-legend"><span><i class="legend-line purple-line"></i> Fungsi</span><span><i class="legend-line orange-line"></i> Pembanding y = c</span></div>
+              <canvas id="graphCanvas" height="250" aria-label="Grafik pertidaksamaan"></canvas>
+              <p class="chart-caption">Grafik fungsi, garis pembanding, dan interval HP yang ditandai pada sumbu x.</p>
+            </div>
+            <div class="tab-content hidden" id="tabNumberline">
+              <canvas id="numberCanvas" height="125" aria-label="Garis bilangan hasil"></canvas>
+              <div class="numberline-note" id="numberlineNote"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel info-panel" id="guide">
+          <div class="section-kicker">QUICK GUIDE</div><h2>Bagaimana INEQUA bekerja?</h2>
+          <div class="guide-steps">
+            <div><span>1</span><section><b>Masukkan persamaan</b><p>Tentukan jenis pertidaksamaan dan isi nilai a, b, operator, serta c.</p></section></div>
+            <div><span>2</span><section><b>Proses perhitungan</b><p>Mesin Python menyelesaikan pertidaksamaan dan menyusun langkah aljabar.</p></section></div>
+            <div><span>3</span><section><b>Pahami hasilnya</b><p>Lihat HP, langkah penyelesaian, grafik, dan garis bilangan.</p></section></div>
+          </div>
+        </article>
+        <article class="panel history-panel" id="history">
+          <div class="history-title"><div><div class="section-kicker">RECENT ACTIVITY</div><h2>Riwayat perhitungan</h2></div><button id="clearHistory" class="text-button">Hapus semua</button></div>
+          <div id="historyList" class="history-list"><div class="history-empty">Belum ada riwayat perhitungan.</div></div>
+        </article>
+      </section>
+      <footer>© 2026 INEQUA · Inequality Calculator <span>Dibuat untuk pembelajaran matematika</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

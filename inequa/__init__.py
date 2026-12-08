@@ -1,0 +1,1 @@
+"""Mesin perhitungan INEQUA."""
